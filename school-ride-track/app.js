@@ -665,4 +665,23 @@
       <span style="font-size:0.74rem; font-weight:600; color:var(--text-muted);">${d.day}</span>
     </div>
   `).join('');
+  // Profile & Secure Account Management Modal
+  const profileModal = $('#profileModal');
+  $('#openProfileSettingsBtn')?.addEventListener('click', () => {
+    const activeRole = $('.role-btn.active')?.dataset.view || 'parent';
+    const meta = roleMeta[activeRole];
+    if ($('#profileRoleBadge')) $('#profileRoleBadge').textContent = activeRole.charAt(0).toUpperCase() + activeRole.slice(1);
+    if ($('#profileNameInput')) $('#profileNameInput').value = meta.name;
+    if ($('#profileEmailInput')) $('#profileEmailInput').value = `${activeRole}@schoolridetrack.edu`;
+    if (profileModal) profileModal.style.display = 'grid';
+  });
+  $('#closeProfileModalBtn')?.addEventListener('click', () => {
+    if (profileModal) profileModal.style.display = 'none';
+  });
+  $('#saveProfileBtn')?.addEventListener('click', () => {
+    const newName = $('#profileNameInput').value.trim();
+    if (newName) $('#userName').textContent = newName;
+    if (profileModal) profileModal.style.display = 'none';
+    showToast('Profile & security settings saved.', 'success');
+  });
 })();

@@ -95,10 +95,10 @@
             <span class="badge-count" id="notifCount">3</span>
           </button>
 
-          <div class="user-pill">
+          <button class="user-pill" id="openProfileSettingsBtn" title="Profile &amp; Account Settings" style="cursor:pointer;">
             <div class="avatar" id="userAvatar" style="background:#2563eb;">PK</div>
             <span id="userName">Priya Kumar</span>
-          </div>
+          </button>
         </div>
       </header>
 
@@ -862,6 +862,39 @@
         </div>
 
         <button class="btn btn-green" id="confirmQrScanBtn">Verify &amp; Confirm Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile & Secure Account Management Modal -->
+  <div id="profileModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:95; place-items:center; padding:16px;">
+    <div class="card" style="width:100%; max-width:440px; box-shadow:var(--shadow-lg);">
+      <div class="card-header">
+        <h2>Profile &amp; Account Settings</h2>
+        <button class="btn btn-outline btn-sm" id="closeProfileModalBtn">✕</button>
+      </div>
+      <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Active Role</span>
+          <span class="badge badge-blue" id="profileRoleBadge">Parent</span>
+        </div>
+        <div>
+          <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Full Name</label>
+          <input type="text" id="profileNameInput" class="search-input" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Email Address</label>
+          <input type="email" id="profileEmailInput" class="search-input" style="width:100%;" />
+        </div>
+        <div>
+          <label style="font-size:0.76rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">New Password (Optional)</label>
+          <input type="password" id="profilePasswordInput" class="search-input" style="width:100%;" placeholder="••••••••" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="profile2faToggle" checked />
+          Enable Two-Factor Authentication (2FA)
+        </label>
+        <button class="btn btn-primary" id="saveProfileBtn">Save Secure Settings</button>
       </div>
     </div>
   </div>
