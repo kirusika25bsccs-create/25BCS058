@@ -169,6 +169,7 @@
   let progress = 0.28;
   let direction = 1;
   let lastTick = 0;
+  let delayNotified = false;
 
   if (routePath && busMarker) {
     const totalLen = routePath.getTotalLength();
@@ -184,6 +185,24 @@
       $('#parentSpeed').textContent = `${speed} km/h`;
       $('#driverSpeed').textContent = `${speed} km/h`;
       $('#timelineEta').textContent = `in ${etaMins}m`;
+
+      // Automatic delay detection & parent notification
+      const statusEl = $('#parentStatus');
+      if (speed < 20 && !delayNotified) {
+        delayNotified = true;
+        if (statusEl) {
+          statusEl.textContent = 'Delayed (+4m)';
+          statusEl.style.color = 'var(--amber-dark)';
+        }
+        pushNotification('Auto-Alert: Bus #14 is running 4 mins behind schedule due to slow traffic.', 'warning');
+      } else if (speed >= 24 && delayNotified) {
+        delayNotified = false;
+        if (statusEl) {
+          statusEl.textContent = 'On Time';
+          statusEl.style.color = 'var(--green)';
+        }
+        pushNotification('Bus #14 is back on schedule.', 'success');
+      }
 
       const lat = (12.9650 + (pt.y / 360) * 0.025).toFixed(4);
       const lng = (77.5820 + (pt.x / 800) * 0.032).toFixed(4);
