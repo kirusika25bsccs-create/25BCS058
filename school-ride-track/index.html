@@ -747,7 +747,10 @@
             <div class="card">
               <div class="card-header">
                 <h2>Student Lists &amp; Trip Status</h2>
-                <input type="search" id="adminStudentSearch" class="search-input" placeholder="Search student or stop..." style="min-width:170px;" />
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <input type="search" id="adminStudentSearch" class="search-input" placeholder="Search student or stop..." style="min-width:170px;" />
+                  <button class="btn btn-primary btn-sm" id="exportAttendanceReportBtn">Export Daily Report</button>
+                </div>
               </div>
               <div class="table-wrap">
                 <table>

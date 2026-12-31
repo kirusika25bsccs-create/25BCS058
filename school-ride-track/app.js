@@ -560,6 +560,28 @@
   renderAdminStudents();
   $('#adminStudentSearch')?.addEventListener('input', (e) => renderAdminStudents(e.target.value));
 
+  // Generate Daily Student Transport Attendance Report (CSV)
+  $('#exportAttendanceReportBtn')?.addEventListener('click', () => {
+    const rows = [
+      ['Student Name', 'Grade', 'Assigned Stop', 'RFID', 'Attendance', 'Boarding Record', 'Drop-Off Record']
+    ];
+    students.forEach((s) => {
+      const attendance = s.absent ? 'Absent' : 'Present';
+      const boarding = s.absent ? 'N/A' : s.boarded ? `Boarded (${s.stopTime})` : 'Pending';
+      const dropOff = s.absent ? 'N/A' : s.droppedOff ? 'Dropped Off (07:55 AM)' : s.boarded ? 'In Transit' : 'Pending';
+      rows.push([s.name, s.grade, s.stop, s.rfid, attendance, boarding, dropOff]);
+    });
+    const csv = rows.map((r) => r.map((v) => `"${v}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'daily-attendance-report-2026-12-31.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Daily student transport attendance report exported (CSV).', 'success');
+  });
+
   // Daily Trip History, Boarding & Drop-Off Records
   function renderTripHistory() {
     const tbody = $('#tripHistoryBody');
