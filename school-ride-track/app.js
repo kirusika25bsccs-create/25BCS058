@@ -451,7 +451,11 @@
   });
 
   $('#sosBtn').addEventListener('click', () => {
-    showToast('Emergency SOS sent to School Admin & Dispatch!', 'danger');
+    pushNotification('EMERGENCY SOS (Driver • Bus #14): Immediate assistance requested!', 'danger');
+  });
+
+  $('#adminSosBtn')?.addEventListener('click', () => {
+    pushNotification('EMERGENCY SOS (School Admin): Fleet-wide emergency alert dispatched!', 'danger');
   });
 
   // Driver Turn-by-Turn Navigation
