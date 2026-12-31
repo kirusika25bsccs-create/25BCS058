@@ -29,11 +29,11 @@
 
   // Sample data
   const students = [
-    { id: 1, name: 'Aarav Kumar', grade: 'Grade 5', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, boarded: true, droppedOff: false, absent: false },
-    { id: 2, name: 'Ananya Verma', grade: 'Grade 3', stop: 'Oak Park Gate', stopTime: '07:22 AM', stopProgress: 0.25, boarded: true, droppedOff: false, absent: false },
-    { id: 3, name: 'Kabir Mehta', grade: 'Grade 6', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, boarded: false, droppedOff: false, absent: false },
-    { id: 4, name: 'Diya Patel', grade: 'Grade 4', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, boarded: false, droppedOff: false, absent: false },
-    { id: 5, name: 'Rohan Iyer', grade: 'Grade 7', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, boarded: false, droppedOff: false, absent: true }
+    { id: 1, name: 'Aarav Kumar', grade: 'Grade 5', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, rfid: 'RFID-1042', boarded: true, droppedOff: false, absent: false },
+    { id: 2, name: 'Ananya Verma', grade: 'Grade 3', stop: 'Oak Park Gate', stopTime: '07:22 AM', stopProgress: 0.25, rfid: 'RFID-1088', boarded: true, droppedOff: false, absent: false },
+    { id: 3, name: 'Kabir Mehta', grade: 'Grade 6', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, rfid: 'RFID-1105', boarded: false, droppedOff: false, absent: false },
+    { id: 4, name: 'Diya Patel', grade: 'Grade 4', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, rfid: 'RFID-1129', boarded: false, droppedOff: false, absent: false },
+    { id: 5, name: 'Rohan Iyer', grade: 'Grade 7', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, rfid: 'RFID-1154', boarded: false, droppedOff: false, absent: true }
   ];
 
   const fleet = [
@@ -389,6 +389,29 @@
     }
     renderChecklist();
     if (qrModal) qrModal.style.display = 'none';
+  });
+
+  // Student RFID Card Verification (auto-boarding & exit confirmation)
+  let rfidIndex = 0;
+  $('#rfidTapBtn')?.addEventListener('click', () => {
+    const student = students[rfidIndex % students.length];
+    rfidIndex += 1;
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    if (student.absent) {
+      showToast(`${student.rfid} (${student.name}): Rejected — marked Absent today.`, 'danger');
+      return;
+    }
+    if (!student.boarded) {
+      student.boarded = true;
+      showToast(`${student.rfid} (${student.name}): Auto-Boarded at ${time}.`, 'success');
+    } else if (!student.droppedOff) {
+      student.droppedOff = true;
+      showToast(`${student.rfid} (${student.name}): Exit & Drop-Off confirmed at ${time}.`, 'success');
+    } else {
+      showToast(`${student.rfid} (${student.name}): Already completed trip.`, 'info');
+    }
+    renderChecklist();
   });
 
   let tripActive = true;
