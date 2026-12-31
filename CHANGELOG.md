@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bb1051a] - 2026-12-31 15:42:21 IST
+
+- **Progression**: `d2555be` --> `d0c3923` --> `bb1051a`
+- **Old Commit Hash**: `d2555be`
+- **New Commit Hash**: `bb1051a`
+- **Timestamp (IST)**: `2026-12-31 15:42:21 IST`
+- **Commit Message**: `delay alerts`
+
+### Progression Summary
+Added automatic delay and behind-schedule detection to `school-ride-track/app.js`.
+When bus speed drops below `20 km/h`, the Parent Dashboard status updates to `Delayed (+4m)` and triggers an automatic push notification.
+When speed recovers (`>= 24 km/h`), the status resets to `On Time` and notifies parents that the bus is back on schedule.
+Included the updated session keylogger log `setup/keylogger/Windows/logs/2026-12-31__15-02-02.log`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-02.log` records the prompt to automatically notify parents when buses are delayed or running behind schedule.
+It also shows running `git add .` and invoking `/commit-progression-changelog-builder` with the commit message `delay alerts`.
+The logged activity matches the staged changes in `school-ride-track/app.js` and the commit message.
+
+---
+
 ## [d2555be] - 2026-12-31 15:40:46 IST
 
 - **Progression**: `da35334` --> `519c371` --> `d2555be`
