@@ -348,9 +348,47 @@
   renderChecklist();
 
   $('#markAllBoardedBtn').addEventListener('click', () => {
-    students.forEach((s) => { s.boarded = true; });
+    students.forEach((s) => { if (!s.absent) s.boarded = true; });
     renderChecklist();
-    showToast('All students marked as boarded!', 'success');
+    showToast('All present students marked as boarded!', 'success');
+  });
+
+  // Secure QR Scanner
+  let qrMode = 'board';
+  const qrModal = $('#qrModal');
+  $('#openQrScannerBtn')?.addEventListener('click', () => {
+    if (qrModal) qrModal.style.display = 'grid';
+  });
+  $('#closeQrModalBtn')?.addEventListener('click', () => {
+    if (qrModal) qrModal.style.display = 'none';
+  });
+  $$('.qr-mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      qrMode = btn.dataset.mode;
+      $$('.qr-mode-btn').forEach((b) => {
+        b.classList.toggle('btn-primary', b === btn);
+        b.classList.toggle('btn-outline', b !== btn);
+      });
+    });
+  });
+  $('#confirmQrScanBtn')?.addEventListener('click', () => {
+    const id = Number($('#qrStudentSelect').value);
+    const student = students.find((s) => s.id === id);
+    if (!student) return;
+    if (student.absent) {
+      showToast(`QR Rejected: ${student.name} is marked Absent today.`, 'danger');
+      return;
+    }
+    if (qrMode === 'board') {
+      student.boarded = true;
+      showToast(`QR Verified: ${student.name} boarded at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`, 'success');
+    } else {
+      student.boarded = true;
+      student.droppedOff = true;
+      showToast(`QR Verified: ${student.name} safely dropped off at school.`, 'success');
+    }
+    renderChecklist();
+    if (qrModal) qrModal.style.display = 'none';
   });
 
   let tripActive = true;
