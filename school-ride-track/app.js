@@ -1,0 +1,344 @@
+(() => {
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  // Role metadata
+  const roleMeta = {
+    parent: {
+      title: 'Parent Dashboard',
+      subtitle: "Track your child's school bus in real time",
+      name: 'Priya Kumar',
+      initials: 'PK',
+      color: '#2563eb'
+    },
+    driver: {
+      title: 'Driver Dashboard',
+      subtitle: 'Manage Route B-2, student boarding & live updates',
+      name: 'Rajesh Sharma',
+      initials: 'RS',
+      color: '#f59e0b'
+    },
+    admin: {
+      title: 'Admin Dashboard',
+      subtitle: 'Fleet-wide monitoring, safety & route analytics',
+      name: 'Meera Nair',
+      initials: 'MN',
+      color: '#7c3aed'
+    }
+  };
+
+  // Sample data
+  const students = [
+    { id: 1, name: 'Aarav Kumar', grade: 'Grade 5', stop: 'Maple Street #4', boarded: true },
+    { id: 2, name: 'Ananya Verma', grade: 'Grade 3', stop: 'Oak Park Gate', boarded: true },
+    { id: 3, name: 'Kabir Mehta', grade: 'Grade 6', stop: 'Maple Street #4', boarded: false },
+    { id: 4, name: 'Diya Patel', grade: 'Grade 4', stop: 'Hillcrest Avenue', boarded: false },
+    { id: 5, name: 'Rohan Iyer', grade: 'Grade 7', stop: 'Hillcrest Avenue', boarded: false }
+  ];
+
+  const fleet = [
+    { id: 'Bus #14', route: 'Route B-2 (West)', driver: 'Rajesh Sharma', students: '22 / 24', speed: '32 km/h', status: 'On Time' },
+    { id: 'Bus #07', route: 'Route A-1 (North)', driver: 'Suresh Babu', students: '28 / 30', speed: '18 km/h', status: 'Delayed' },
+    { id: 'Bus #02', route: 'Route C-4 (East)', driver: 'Vikram Singh', students: '19 / 24', speed: '36 km/h', status: 'On Time' },
+    { id: 'Bus #11', route: 'Route D-3 (South)', driver: 'Arjun Das', students: '25 / 26', speed: '29 km/h', status: 'On Time' },
+    { id: 'Bus #09', route: 'Route E-1 (Central)', driver: 'Karthik R.', students: '20 / 24', speed: '0 km/h', status: 'At Stop' },
+    { id: 'Bus #03', route: 'Route F-2 (Lake)', driver: 'Imran Khan', students: '—', speed: '0 km/h', status: 'Maintenance' }
+  ];
+
+  const notifications = [
+    { title: 'Bus #14 departed Oak Park Gate', time: '4 min ago', type: 'green' },
+    { title: 'Minor traffic near 5th Cross', time: '8 min ago', type: 'amber' },
+    { title: 'Bus #07 reported 8 min delay', time: '12 min ago', type: 'red' }
+  ];
+
+  // Toast helper
+  function showToast(message, type = 'info') {
+    const stack = $('#toastStack');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = message;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(20px)';
+      el.style.transition = 'all 0.2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 3200);
+  }
+
+  // Mobile sidebar
+  const sidebar = $('#sidebar');
+  const backdrop = $('#sidebarBackdrop');
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+  $('#mobileMenuBtn').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('open');
+  });
+  backdrop.addEventListener('click', closeSidebar);
+
+  // Role switching
+  $$('.role-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const view = btn.dataset.view;
+      $$('.role-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      $$('.dashboard-view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
+
+      const meta = roleMeta[view];
+      $('#pageHeading').textContent = meta.title;
+      $('#pageSubheading').textContent = meta.subtitle;
+      $('#userName').textContent = meta.name;
+      $('#userAvatar').textContent = meta.initials;
+      $('#userAvatar').style.background = meta.color;
+      closeSidebar();
+    });
+  });
+
+  // Theme toggle
+  const savedTheme = localStorage.getItem('srt-theme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+  $('#themeToggle').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('srt-theme', next);
+  });
+
+  // Notifications
+  function renderNotifications() {
+    const list = $('#notifList');
+    if (notifications.length === 0) {
+      list.innerHTML = '<p style="text-align:center;color:var(--text-muted);font-size:0.82rem;padding:12px;">All caught up!</p>';
+      $('#notifCount').style.display = 'none';
+      return;
+    }
+    $('#notifCount').style.display = 'grid';
+    $('#notifCount').textContent = notifications.length;
+    list.innerHTML = notifications.map((n) => `
+      <div class="list-item" style="margin-bottom:8px;">
+        <div class="item-meta">
+          <strong>${n.title}</strong>
+          <span>${n.time}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderNotifications();
+
+  $('#notifBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('#notifPanel').classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn')) {
+      $('#notifPanel').classList.remove('open');
+    }
+  });
+  $('#clearNotifsBtn').addEventListener('click', () => {
+    notifications.length = 0;
+    renderNotifications();
+    showToast('All notifications marked as read.', 'success');
+  });
+
+  // Live SVG Bus Simulation
+  const routePath = $('#routePath');
+  const busMarker = $('#busMarker');
+  let simRunning = true;
+  let progress = 0.28;
+  let direction = 1;
+  let lastTick = 0;
+
+  if (routePath && busMarker) {
+    const totalLen = routePath.getTotalLength();
+
+    function updateBusPosition() {
+      const pt = routePath.getPointAtLength(progress * totalLen);
+      busMarker.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+      const etaMins = Math.max(1, Math.round((1 - progress) * 14));
+      const speed = 26 + Math.round(Math.sin(progress * Math.PI * 6) * 8);
+
+      $('#parentEta').textContent = `${etaMins} min${etaMins > 1 ? 's' : ''}`;
+      $('#parentSpeed').textContent = `${speed} km/h`;
+      $('#driverSpeed').textContent = `${speed} km/h`;
+      $('#timelineEta').textContent = `in ${etaMins}m`;
+    }
+
+    function animate(ts) {
+      if (simRunning) {
+        if (ts - lastTick > 60) {
+          progress += 0.0022 * direction;
+          if (progress >= 0.96) direction = -1;
+          if (progress <= 0.04) direction = 1;
+          updateBusPosition();
+          lastTick = ts;
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    updateBusPosition();
+    requestAnimationFrame(animate);
+
+    setInterval(() => {
+      if (simRunning) {
+        $('#lastUpdated').textContent = 'just now';
+      }
+    }, 3000);
+
+    $('#toggleSimBtn').addEventListener('click', (e) => {
+      simRunning = !simRunning;
+      e.target.textContent = simRunning ? 'Pause Live' : 'Resume Live';
+      showToast(simRunning ? 'Live GPS simulation resumed.' : 'Live GPS simulation paused.', 'info');
+    });
+  }
+
+  // Parent Quick Actions
+  $('#alertMeBtn').addEventListener('click', () => {
+    showToast('Arrival alert enabled! You will be notified 2 mins before pickup.', 'success');
+  });
+  $('#callDriverBtn').addEventListener('click', () => {
+    showToast('Connecting securely to Rajesh Sharma (Bus #14)...', 'info');
+  });
+  $('#reportAbsentBtn').addEventListener('click', () => {
+    $('#parentStudentStatus').textContent = 'Absent';
+    $('#parentActionMsg').textContent = '✓ Absence reported for Aarav Kumar today. Driver notified.';
+    showToast('Absence reported to Driver & School Admin.', 'warning');
+  });
+  $('#pickupNoteBtn').addEventListener('click', () => {
+    $('#parentActionMsg').textContent = '✓ Pickup note sent: "Grandmother will receive Aarav at Maple St."';
+    showToast('Pickup note delivered to Rajesh Sharma.', 'success');
+  });
+  $('#shareLocationBtn').addEventListener('click', () => {
+    showToast('Temporary live tracking link copied to clipboard.', 'success');
+  });
+
+  // Driver Checklist
+  function renderChecklist() {
+    const container = $('#studentChecklist');
+    const boardedCount = students.filter((s) => s.boarded).length;
+    $('#boardedCount').textContent = `${boardedCount} / ${students.length}`;
+
+    container.innerHTML = students.map((s) => `
+      <div class="list-item">
+        <div class="item-left">
+          <div class="avatar" style="background:${s.boarded ? '#10b981' : '#94a3b8'};">
+            ${s.name.split(' ').map((n) => n[0]).join('')}
+          </div>
+          <div class="item-meta">
+            <strong>${s.name}</strong>
+            <span>${s.grade} • ${s.stop}</span>
+          </div>
+        </div>
+        <button class="btn btn-sm ${s.boarded ? 'btn-green' : 'btn-outline'} toggle-board" data-id="${s.id}">
+          ${s.boarded ? 'Boarded ✓' : 'Mark Boarded'}
+        </button>
+      </div>
+    `).join('');
+
+    $$('.toggle-board').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const student = students.find((s) => s.id === Number(btn.dataset.id));
+        student.boarded = !student.boarded;
+        renderChecklist();
+        showToast(`${student.name} marked as ${student.boarded ? 'Boarded' : 'Pending'}.`, student.boarded ? 'success' : 'warning');
+      });
+    });
+  }
+  renderChecklist();
+
+  $('#markAllBoardedBtn').addEventListener('click', () => {
+    students.forEach((s) => { s.boarded = true; });
+    renderChecklist();
+    showToast('All students marked as boarded!', 'success');
+  });
+
+  let tripActive = true;
+  $('#tripToggleBtn').addEventListener('click', (e) => {
+    tripActive = !tripActive;
+    e.target.textContent = tripActive ? 'Trip In Progress' : 'Trip Paused';
+    showToast(tripActive ? 'Morning trip resumed.' : 'Trip paused temporarily.', 'info');
+  });
+
+  $('#sosBtn').addEventListener('click', () => {
+    showToast('Emergency SOS sent to School Admin & Dispatch!', 'danger');
+  });
+
+  // Broadcast
+  $$('.quick-broadcast').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $('#broadcastText').value = btn.dataset.msg;
+    });
+  });
+
+  $('#sendBroadcastBtn').addEventListener('click', () => {
+    const msg = $('#broadcastText').value.trim();
+    if (!msg) {
+      showToast('Please enter a message before broadcasting.', 'warning');
+      return;
+    }
+    notifications.unshift({ title: `Driver: ${msg}`, time: 'just now', type: 'blue' });
+    renderNotifications();
+    $('#broadcastText').value = '';
+    showToast('Broadcast sent to all Route B-2 parents!', 'success');
+  });
+
+  // Admin Fleet Table
+  function badgeClass(status) {
+    if (status === 'On Time') return 'badge-green';
+    if (status === 'Delayed') return 'badge-red';
+    if (status === 'At Stop') return 'badge-blue';
+    return 'badge-amber';
+  }
+
+  function renderFleet(filter = '') {
+    const q = filter.toLowerCase();
+    const rows = fleet.filter((b) =>
+      `${b.id} ${b.route} ${b.driver} ${b.status}`.toLowerCase().includes(q)
+    );
+    $('#fleetTableBody').innerHTML = rows.map((b) => `
+      <tr>
+        <td><strong>${b.id}</strong></td>
+        <td>${b.route}</td>
+        <td>${b.driver}</td>
+        <td>${b.students}</td>
+        <td>${b.speed}</td>
+        <td><span class="badge ${badgeClass(b.status)}">${b.status}</span></td>
+        <td><button class="btn btn-outline btn-sm track-bus-btn" data-bus="${b.id}">Inspect</button></td>
+      </tr>
+    `).join('');
+
+    $$('.track-bus-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showToast(`Opened live telemetry inspector for ${btn.dataset.bus}.`, 'info');
+      });
+    });
+  }
+  renderFleet();
+
+  $('#fleetSearch').addEventListener('input', (e) => renderFleet(e.target.value));
+  $('#addBusBtn').addEventListener('click', () => {
+    showToast('New Route wizard opened.', 'info');
+  });
+
+  // Weekly Performance Chart
+  const perfData = [
+    { day: 'Mon', val: 92 },
+    { day: 'Tue', val: 96 },
+    { day: 'Wed', val: 94 },
+    { day: 'Thu', val: 97 },
+    { day: 'Fri', val: 95 },
+    { day: 'Sat', val: 93 }
+  ];
+  $('#perfChart').innerHTML = perfData.map((d) => `
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end;">
+      <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted);">${d.val}%</span>
+      <div style="width:100%; max-width:44px; height:${d.val}%; background:linear-gradient(180deg, #2563eb 0%, #60a5fa 100%); border-radius:8px 8px 4px 4px; transition:height 0.3s ease;"></div>
+      <span style="font-size:0.74rem; font-weight:600; color:var(--text-muted);">${d.day}</span>
+    </div>
+  `).join('');
+})();
