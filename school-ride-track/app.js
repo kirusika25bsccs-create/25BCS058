@@ -174,7 +174,49 @@
       $('#parentSpeed').textContent = `${speed} km/h`;
       $('#driverSpeed').textContent = `${speed} km/h`;
       $('#timelineEta').textContent = `in ${etaMins}m`;
+
+      const lat = (12.9650 + (pt.y / 360) * 0.025).toFixed(4);
+      const lng = (77.5820 + (pt.x / 800) * 0.032).toFixed(4);
+      const gpsEl = $('#gpsCoords');
+      if (gpsEl) gpsEl.textContent = `${lat}° N, ${lng}° E`;
     }
+
+    // Map zoom & center controls
+    let mapZoom = 1;
+    const mapSvg = $('#mapSvg');
+    const applyZoom = () => {
+      if (mapSvg) mapSvg.style.transform = `scale(${mapZoom})`;
+    };
+    $('#zoomInBtn')?.addEventListener('click', () => {
+      mapZoom = Math.min(1.6, +(mapZoom + 0.15).toFixed(2));
+      applyZoom();
+    });
+    $('#zoomOutBtn')?.addEventListener('click', () => {
+      mapZoom = Math.max(1, +(mapZoom - 0.15).toFixed(2));
+      applyZoom();
+    });
+    $('#centerBusBtn')?.addEventListener('click', () => {
+      mapZoom = 1;
+      applyZoom();
+      showToast('Map centered on active bus.', 'info');
+    });
+
+    // Bus selector
+    $('#busSelect')?.addEventListener('change', (e) => {
+      const busId = e.target.value;
+      const label = $('#busMarkerLabel');
+      if (label) label.textContent = busId;
+      progress = busId === '14' ? 0.28 : busId === '07' ? 0.55 : 0.72;
+      updateBusPosition();
+      showToast(`Switched live GPS feed to Bus #${busId}.`, 'info');
+    });
+
+    // Clickable stop pins
+    $$('.map-stop').forEach((stop) => {
+      stop.addEventListener('click', () => {
+        showToast(stop.dataset.stop || 'Route stop', 'info');
+      });
+    });
 
     function animate(ts) {
       if (simRunning) {
