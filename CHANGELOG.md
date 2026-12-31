@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bcc1c63] - 2026-12-31 14:53:36 IST
+
+- **Progression**: `7e921af` --> `e1d7bc1` --> `bcc1c63`
+- **Old Commit Hash**: `7e921af`
+- **New Commit Hash**: `bcc1c63`
+- **Timestamp (IST)**: `2026-12-31 14:53:36 IST`
+- **Commit Message**: `login page`
+
+### Progression Summary
+Added a modern, responsive login and sign-up page at `school-ride-track/login.html`.
+Included email and password inputs with show/hide toggle, role selection (Parent, Driver, Admin), and a forgot password flow.
+Updated `school-ride-track/index.html` with a Sign Out / Switch Account link in the sidebar.
+Updated `school-ride-track/app.js` to route URL hashes (`#parent`, `#driver`, `#admin`) directly to the selected dashboard.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-47-01.log` captures the session prompt requesting the login and sign-up page.
+It records asking for email, password, role selection, and forgot password features.
+It also shows staging files with `git add .` and invoking the commit workflow for `login page`.
+The logged activity matches the staged changes and commit message.
+
+---
+
 ## [7e921af] - 2026-12-31 11:30:30 IST
 
 - **Progression**: `3178b91` --> `7e921af`
