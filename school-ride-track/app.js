@@ -498,6 +498,35 @@
     showToast('New Route wizard opened.', 'info');
   });
 
+  // Admin Student Directory
+  function renderAdminStudents(filter = '') {
+    const tbody = $('#adminStudentTableBody');
+    if (!tbody) return;
+    const q = filter.toLowerCase();
+    const list = students.filter((s) =>
+      `${s.name} ${s.grade} ${s.stop} ${s.rfid}`.toLowerCase().includes(q)
+    );
+    tbody.innerHTML = list.map((s) => {
+      const statusBadge = s.absent
+        ? '<span class="badge badge-red">Absent</span>'
+        : s.droppedOff
+          ? '<span class="badge badge-purple">Dropped Off</span>'
+          : s.boarded
+            ? '<span class="badge badge-green">Boarded</span>'
+            : '<span class="badge badge-amber">Pending</span>';
+      return `
+        <tr>
+          <td><strong>${s.name}</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">${s.grade}</span></td>
+          <td>${s.stop}</td>
+          <td><span style="font-size:0.78rem;font-weight:600;">${s.rfid}</span></td>
+          <td>${statusBadge}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+  renderAdminStudents();
+  $('#adminStudentSearch')?.addEventListener('input', (e) => renderAdminStudents(e.target.value));
+
   // Weekly Performance Chart
   const perfData = [
     { day: 'Mon', val: 92 },

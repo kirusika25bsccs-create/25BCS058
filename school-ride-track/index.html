@@ -631,6 +631,60 @@
               </div>
             </div>
           </div>
+
+          <div class="grid-2">
+            <!-- Admin Student Directory -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Student Lists &amp; Trip Status</h2>
+                <input type="search" id="adminStudentSearch" class="search-input" placeholder="Search student or stop..." style="min-width:170px;" />
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Assigned Stop</th>
+                      <th>RFID</th>
+                      <th>Trip Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminStudentTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Admin Route Navigation & Trip Status -->
+            <div class="card">
+              <div class="card-header">
+                <h2>Fleet Navigation &amp; Trip Status</h2>
+                <span class="badge badge-blue">Live GPS</span>
+              </div>
+              <div class="card-body">
+                <div class="list-item">
+                  <div class="item-meta">
+                    <strong>Route B-2 • Bus #14</strong>
+                    <span>Next Turn: Maple St. #4 (350 m) • 22/24 students</span>
+                  </div>
+                  <span class="badge badge-green">On Time</span>
+                </div>
+                <div class="list-item">
+                  <div class="item-meta">
+                    <strong>Route A-1 • Bus #07</strong>
+                    <span>Ring Road Junction (1.4 km) • 28/30 students</span>
+                  </div>
+                  <span class="badge badge-red">8m Delay</span>
+                </div>
+                <div class="list-item">
+                  <div class="item-meta">
+                    <strong>Route C-4 • Bus #02</strong>
+                    <span>Hillcrest Ave (600 m) • 19/24 students</span>
+                  </div>
+                  <span class="badge badge-green">On Time</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
