@@ -80,21 +80,29 @@
   backdrop.addEventListener('click', closeSidebar);
 
   // Role switching
-  $$('.role-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const view = btn.dataset.view;
-      $$('.role-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      $$('.dashboard-view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
+  function activateRole(view) {
+    if (!roleMeta[view]) return;
+    $$('.role-btn').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    $$('.dashboard-view').forEach((v) => v.classList.toggle('active', v.id === `view-${view}`));
 
-      const meta = roleMeta[view];
-      $('#pageHeading').textContent = meta.title;
-      $('#pageSubheading').textContent = meta.subtitle;
-      $('#userName').textContent = meta.name;
-      $('#userAvatar').textContent = meta.initials;
-      $('#userAvatar').style.background = meta.color;
-      closeSidebar();
-    });
+    const meta = roleMeta[view];
+    $('#pageHeading').textContent = meta.title;
+    $('#pageSubheading').textContent = meta.subtitle;
+    $('#userName').textContent = meta.name;
+    $('#userAvatar').textContent = meta.initials;
+    $('#userAvatar').style.background = meta.color;
+    closeSidebar();
+  }
+
+  $$('.role-btn').forEach((btn) => {
+    btn.addEventListener('click', () => activateRole(btn.dataset.view));
   });
+
+  // Auto-select role from URL hash (e.g. index.html#driver)
+  const initialHash = window.location.hash.replace('#', '');
+  if (roleMeta[initialHash]) {
+    activateRole(initialHash);
+  }
 
   // Theme toggle
   const savedTheme = localStorage.getItem('srt-theme');
