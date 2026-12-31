@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [743e873] - 2026-12-31 15:23:08 IST
+
+- **Progression**: `8267b1d` --> `bcc1c6f` --> `743e873`
+- **Old Commit Hash**: `8267b1d`
+- **New Commit Hash**: `743e873`
+- **Timestamp (IST)**: `2026-12-31 15:23:08 IST`
+- **Commit Message**: `child safety`
+
+### Progression Summary
+Added Child Safety Monitoring to the Driver Dashboard in `school-ride-track/index.html` and `school-ride-track/app.js`.
+Included live summary counters for Present, Boarded, Dropped Off, and Absent students.
+Added per-student toggles for Attendance (Present/Absent), Boarding, and School Drop-off with toast feedback.
+Included the updated session keylogger log `setup/keylogger/Windows/logs/2026-12-31__15-02-02.log`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-02.log` records the prompt to create child safety monitoring with boarding, drop-off, and attendance status.
+It also shows running `git add .` and invoking `/commit-progression-changelog-builder` with the commit message `child safety`.
+The logged activity matches the staged changes and commit message.
+
+---
+
 ## [8267b1d] - 2026-12-31 15:18:27 IST
 
 - **Progression**: `ac9445e` --> `600e91f` --> `8267b1d`
