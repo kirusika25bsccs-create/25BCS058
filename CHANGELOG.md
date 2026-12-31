@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8267b1d] - 2026-12-31 15:18:27 IST
+
+- **Progression**: `ac9445e` --> `600e91f` --> `8267b1d`
+- **Old Commit Hash**: `ac9445e`
+- **New Commit Hash**: `8267b1d`
+- **Timestamp (IST)**: `2026-12-31 15:18:27 IST`
+- **Commit Message**: `ETA calculator`
+
+### Progression Summary
+Updated `school-ride-track/app.js` to calculate and display estimated bus arrival times for each student's assigned bus stop.
+Added `stopTime` and `stopProgress` properties to each student record.
+Rendered dynamic `Arrived` or `ETA (Xm)` badges next to each student in the Driver Dashboard checklist.
+Included the updated session keylogger log `setup/keylogger/Windows/logs/2026-12-31__15-02-02.log`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-02.log` records the prompt to show estimated bus arrival time at each student's assigned bus stop.
+It also shows running `git add .` and invoking `/commit-progression-changelog-builder` with the commit message `ETA calculator`.
+The logged activity matches the staged changes in `school-ride-track/app.js` and the commit message.
+
+---
+
 ## [ac9445e] - 2026-12-31 15:14:55 IST
 
 - **Progression**: `a88fd3f` --> `cf6ae87` --> `ac9445e`
