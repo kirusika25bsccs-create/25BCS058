@@ -432,10 +432,37 @@
             </div>
           </div>
 
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <h2>Child Safety Monitoring</h2>
+              <span class="badge badge-green">Live Attendance &amp; Boarding</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px;">
+                <div class="stat-card" style="padding:12px 14px;">
+                  <div><div class="stat-label">Present</div><div class="stat-value" id="safetyPresent" style="font-size:1.25rem;">4</div></div>
+                  <div class="stat-icon bg-green" style="width:34px;height:34px;">✓</div>
+                </div>
+                <div class="stat-card" style="padding:12px 14px;">
+                  <div><div class="stat-label">Boarded</div><div class="stat-value" id="safetyBoarded" style="font-size:1.25rem;">2</div></div>
+                  <div class="stat-icon bg-blue" style="width:34px;height:34px;">🚌</div>
+                </div>
+                <div class="stat-card" style="padding:12px 14px;">
+                  <div><div class="stat-label">Dropped Off</div><div class="stat-value" id="safetyDropped" style="font-size:1.25rem;">0</div></div>
+                  <div class="stat-icon bg-purple" style="width:34px;height:34px;">🏫</div>
+                </div>
+                <div class="stat-card" style="padding:12px 14px;">
+                  <div><div class="stat-label">Absent</div><div class="stat-value" id="safetyAbsent" style="font-size:1.25rem;">1</div></div>
+                  <div class="stat-icon bg-red" style="width:34px;height:34px;">!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="grid-main">
             <div class="card">
               <div class="card-header">
-                <h2>Student Boarding Checklist</h2>
+                <h2>Student Boarding, Drop-off &amp; Attendance</h2>
                 <button class="btn btn-outline btn-sm" id="markAllBoardedBtn">Mark All Boarded</button>
               </div>
               <div class="card-body" id="studentChecklist"></div>
