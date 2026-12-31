@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [95a5566] - 2026-12-31 15:54:45 IST
+
+- **Progression**: `c2d9586` --> `0d7a30e` --> `95a5566`
+- **Old Commit Hash**: `c2d9586`
+- **New Commit Hash**: `95a5566`
+- **Timestamp (IST)**: `2026-12-31 15:54:45 IST`
+- **Commit Message**: `map design`
+
+### Progression Summary
+Enhanced the interactive SVG route map in `school-ride-track/index.html` with a clear visual legend (`🚌 Bus • 🏫 School • ● Stops`).
+Highlighted the school destination marker (`🏫 School`) with a blue halo ring alongside all clickable bus stops and the moving bus marker.
+Included the updated session keylogger log `setup/keylogger/Windows/logs/2026-12-31__15-02-02.log`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__15-02-02.log` records the prompt to integrate a clean interactive map with bus location, school location, and all bus stops.
+It also shows running `git add .` and invoking `/commit-progression-changelog-builder` with the commit message `map design`.
+The logged activity matches the staged changes in `school-ride-track/index.html` and the commit message.
+
+---
+
 ## [c2d9586] - 2026-12-31 15:52:42 IST
 
 - **Progression**: `3204718` --> `03c9073` --> `c2d9586`
