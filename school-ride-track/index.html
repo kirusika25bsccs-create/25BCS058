@@ -271,13 +271,17 @@
 
                 <div class="map-overlay-bottom">
                   <div style="display:flex; align-items:center; gap:12px;">
-                    <div class="avatar" style="background:#f59e0b; color:#111827;">RS</div>
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='32' fill='%23f59e0b'/><circle cx='32' cy='25' r='11' fill='%231e293b'/><path d='M14 54c3-10 11-15 18-15s15 5 18 15' fill='%231e293b'/></svg>" alt="Driver Rajesh Sharma" style="width:42px;height:42px;border-radius:50%;border:2px solid var(--green);object-fit:cover;flex-shrink:0;" />
                     <div>
-                      <strong style="font-size:0.86rem; display:block;">Rajesh Sharma (Driver)</strong>
-                      <span style="font-size:0.74rem; color:var(--text-muted);">Bus #14 • License Verified • 4.9★</span>
+                      <strong style="font-size:0.86rem; display:flex; align-items:center; gap:6px;">
+                        Rajesh Sharma
+                        <span class="badge badge-green" style="font-size:0.65rem; padding:2px 7px;">✓ Verified</span>
+                      </strong>
+                      <span style="font-size:0.74rem; color:var(--text-muted); display:block;">Assigned Bus: <strong>Bus #14</strong> (KA-01-AB-1402) • Route B-2</span>
+                      <span style="font-size:0.72rem; color:var(--text-muted);">📞 +91 98450 12345 • 4.9★ (12 yrs exp)</span>
                     </div>
                   </div>
-                  <button class="btn btn-outline btn-sm" id="callDriverBtn">Call Driver</button>
+                  <a href="tel:+919845012345" class="btn btn-outline btn-sm" id="callDriverBtn" style="text-decoration:none;">Call Driver</a>
                 </div>
               </div>
             </div>
