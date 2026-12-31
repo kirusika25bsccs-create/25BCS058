@@ -537,6 +537,68 @@
   renderAdminStudents();
   $('#adminStudentSearch')?.addEventListener('input', (e) => renderAdminStudents(e.target.value));
 
+  // Admin Route Management (bus stops, schedules & route change updates)
+  const routeSchedules = {
+    'B-2': [
+      { stop: 'Main Depot', time: '07:10 AM' },
+      { stop: 'Oak Park Gate', time: '07:22 AM' },
+      { stop: 'Maple Street #4', time: '07:34 AM' },
+      { stop: 'Hillcrest Avenue', time: '07:42 AM' },
+      { stop: 'Springfield Public School', time: '07:55 AM' }
+    ],
+    'A-1': [
+      { stop: 'North Depot', time: '07:00 AM' },
+      { stop: 'Ring Road Junction', time: '07:18 AM' },
+      { stop: 'Springfield Public School', time: '07:50 AM' }
+    ],
+    'C-4': [
+      { stop: 'East Terminal', time: '07:15 AM' },
+      { stop: 'Cedar Lane', time: '07:32 AM' },
+      { stop: 'Springfield Public School', time: '08:00 AM' }
+    ]
+  };
+
+  function renderRouteStops() {
+    const list = $('#routeStopsList');
+    const routeKey = $('#adminRouteSelect')?.value || 'B-2';
+    if (!list) return;
+    list.innerHTML = routeSchedules[routeKey].map((item) => `
+      <div class="list-item" style="padding:8px 12px; margin-bottom:6px;">
+        <strong style="font-size:0.84rem;">${item.stop}</strong>
+        <span class="badge badge-blue">${item.time}</span>
+      </div>
+    `).join('');
+  }
+  renderRouteStops();
+
+  $('#adminRouteSelect')?.addEventListener('change', renderRouteStops);
+
+  $('#addStopBtn')?.addEventListener('click', () => {
+    const routeKey = $('#adminRouteSelect').value;
+    const stop = $('#newStopName').value.trim();
+    const time = $('#newStopTime').value.trim() || '07:48 AM';
+    if (!stop) {
+      showToast('Please enter a bus stop name.', 'warning');
+      return;
+    }
+    routeSchedules[routeKey].splice(routeSchedules[routeKey].length - 1, 0, { stop, time });
+    $('#newStopName').value = '';
+    $('#newStopTime').value = '';
+    renderRouteStops();
+    pushNotification(`Route ${routeKey}: Added stop "${stop}" (${time}).`, 'info');
+  });
+
+  $('#publishRouteChangeBtn')?.addEventListener('click', () => {
+    const routeKey = $('#adminRouteSelect').value;
+    const note = $('#routeChangeNote').value.trim();
+    if (!note) {
+      showToast('Please enter a route change update.', 'warning');
+      return;
+    }
+    $('#routeChangeNote').value = '';
+    pushNotification(`Route ${routeKey} Update: ${note}`, 'warning');
+  });
+
   // Weekly Performance Chart
   const perfData = [
     { day: 'Mon', val: 92 },

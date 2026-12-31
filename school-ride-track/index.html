@@ -382,6 +382,34 @@
               </div>
             </div>
           </div>
+          <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+              <h2>Route Management — Stops, Schedules &amp; Updates</h2>
+              <select id="adminRouteSelect" class="search-input" style="min-width:190px;">
+                <option value="B-2">Route B-2 (07:10 AM – 07:55 AM)</option>
+                <option value="A-1">Route A-1 (07:00 AM – 07:50 AM)</option>
+                <option value="C-4">Route C-4 (07:15 AM – 08:00 AM)</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="grid-2" style="margin-bottom:0;">
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Bus Stops &amp; Schedule</h3>
+                  <div id="routeStopsList" style="margin-bottom:12px;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="newStopName" class="search-input" placeholder="New stop name..." style="flex:1; min-width:130px;" />
+                    <input type="text" id="newStopTime" class="search-input" placeholder="07:48 AM" style="width:100px; min-width:90px;" />
+                    <button class="btn btn-primary btn-sm" id="addStopBtn">+ Add Stop</button>
+                  </div>
+                </div>
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Publish Route Change Update</h3>
+                  <textarea id="routeChangeNote" class="search-input" rows="3" style="width:100%; resize:vertical; margin-bottom:10px;" placeholder="e.g. Route B-2 detoured via Elm Ave due to roadwork (+3 mins)."></textarea>
+                  <button class="btn btn-amber btn-sm" id="publishRouteChangeBtn">Publish Route Update</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ===================== DRIVER DASHBOARD ===================== -->
@@ -514,6 +542,34 @@
                 <span><strong>Leg 4:</strong> Hillcrest Ave</span>
                 <span>→</span>
                 <span><strong>Leg 5:</strong> Springfield School</span>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+              <h2>Route Management — Stops, Schedules &amp; Updates</h2>
+              <select id="adminRouteSelect" class="search-input" style="min-width:190px;">
+                <option value="B-2">Route B-2 (07:10 AM – 07:55 AM)</option>
+                <option value="A-1">Route A-1 (07:00 AM – 07:50 AM)</option>
+                <option value="C-4">Route C-4 (07:15 AM – 08:00 AM)</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="grid-2" style="margin-bottom:0;">
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Bus Stops &amp; Schedule</h3>
+                  <div id="routeStopsList" style="margin-bottom:12px;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="newStopName" class="search-input" placeholder="New stop name..." style="flex:1; min-width:130px;" />
+                    <input type="text" id="newStopTime" class="search-input" placeholder="07:48 AM" style="width:100px; min-width:90px;" />
+                    <button class="btn btn-primary btn-sm" id="addStopBtn">+ Add Stop</button>
+                  </div>
+                </div>
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Publish Route Change Update</h3>
+                  <textarea id="routeChangeNote" class="search-input" rows="3" style="width:100%; resize:vertical; margin-bottom:10px;" placeholder="e.g. Route B-2 detoured via Elm Ave due to roadwork (+3 mins)."></textarea>
+                  <button class="btn btn-amber btn-sm" id="publishRouteChangeBtn">Publish Route Update</button>
+                </div>
               </div>
             </div>
           </div>
@@ -681,6 +737,34 @@
                     <span>Hillcrest Ave (600 m) • 19/24 students</span>
                   </div>
                   <span class="badge badge-green">On Time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:20px;">
+            <div class="card-header">
+              <h2>Route Management — Stops, Schedules &amp; Updates</h2>
+              <select id="adminRouteSelect" class="search-input" style="min-width:190px;">
+                <option value="B-2">Route B-2 (07:10 AM – 07:55 AM)</option>
+                <option value="A-1">Route A-1 (07:00 AM – 07:50 AM)</option>
+                <option value="C-4">Route C-4 (07:15 AM – 08:00 AM)</option>
+              </select>
+            </div>
+            <div class="card-body">
+              <div class="grid-2" style="margin-bottom:0;">
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Bus Stops &amp; Schedule</h3>
+                  <div id="routeStopsList" style="margin-bottom:12px;"></div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="newStopName" class="search-input" placeholder="New stop name..." style="flex:1; min-width:130px;" />
+                    <input type="text" id="newStopTime" class="search-input" placeholder="07:48 AM" style="width:100px; min-width:90px;" />
+                    <button class="btn btn-primary btn-sm" id="addStopBtn">+ Add Stop</button>
+                  </div>
+                </div>
+                <div>
+                  <h3 style="font-size:0.86rem; margin-bottom:10px; color:var(--text-muted);">Publish Route Change Update</h3>
+                  <textarea id="routeChangeNote" class="search-input" rows="3" style="width:100%; resize:vertical; margin-bottom:10px;" placeholder="e.g. Route B-2 detoured via Elm Ave due to roadwork (+3 mins)."></textarea>
+                  <button class="btn btn-amber btn-sm" id="publishRouteChangeBtn">Publish Route Update</button>
                 </div>
               </div>
             </div>
