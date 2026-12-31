@@ -13,3 +13,8 @@ git_add_.
 add_secure_[CAPSLOCK]QR_[CAPSLOCK]scanning_to_confirm_student_boarding_and_drop_off
 git_add_.
 /cocommit_message[RSHIFT]'[CAPSLOCK]QR_[CAPSLOCK]code_scanner[RSHIFT]'
+add_student_[CAPSLOCK]RFID[CAPSLOCK]_card_verification_for_automatic_boarding_and_exit_confirmationgit_add_.comm[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]/comcommit_message[RSHIFT]'[CAPSLOCK]RFID_[CAPSLOCK]card_system[RSHIFT]'
+
+
+
+/cocommit_message_[RSHIFT]'[CAPSLOCK]RFID_[CAPSLOCK]card_system[RSHIFT]'

@@ -425,6 +425,22 @@
     showToast('Emergency SOS sent to School Admin & Dispatch!', 'danger');
   });
 
+  // Driver Turn-by-Turn Navigation
+  const navLegs = [
+    { instruction: 'Turn right onto Maple Street in 350 m', meta: 'Next Stop: Maple Street #4 • ETA 07:34 AM • 2 students waiting', dist: '1.2 km left' },
+    { instruction: 'Continue straight onto Hillcrest Avenue for 900 m', meta: 'Next Stop: Hillcrest Avenue • ETA 07:42 AM • 2 students waiting', dist: '0.9 km left' },
+    { instruction: 'Turn left into Springfield Public School Gate', meta: 'Final Destination: Springfield Public School • ETA 07:55 AM', dist: '0.4 km left' }
+  ];
+  let navIndex = 0;
+  $('#advanceNavBtn')?.addEventListener('click', () => {
+    navIndex = (navIndex + 1) % navLegs.length;
+    const leg = navLegs[navIndex];
+    if ($('#navInstruction')) $('#navInstruction').textContent = leg.instruction;
+    if ($('#navStopMeta')) $('#navStopMeta').textContent = leg.meta;
+    if ($('#navDistanceBadge')) $('#navDistanceBadge').textContent = leg.dist;
+    showToast(`Navigation updated: ${leg.meta.split('•')[0].trim()}`, 'info');
+  });
+
   // Broadcast
   $$('.quick-broadcast').forEach((btn) => {
     btn.addEventListener('click', () => {

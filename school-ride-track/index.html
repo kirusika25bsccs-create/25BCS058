@@ -488,6 +488,35 @@
               </div>
             </div>
           </div>
+
+          <!-- Driver Turn-by-Turn Navigation -->
+          <div class="card">
+            <div class="card-header">
+              <h2><span class="live-dot"></span>Route Navigation — Route B-2</h2>
+              <button class="btn btn-primary btn-sm" id="advanceNavBtn">Arrived at Next Stop</button>
+            </div>
+            <div class="card-body">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 16px; background:var(--primary-soft); border-radius:12px; margin-bottom:14px;">
+                <div>
+                  <div style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.05em;">Next Turn</div>
+                  <strong id="navInstruction" style="font-size:1.05rem; display:block;">Turn right onto Maple Street in 350 m</strong>
+                  <span id="navStopMeta" style="font-size:0.8rem; color:var(--text-muted);">Next Stop: Maple Street #4 • ETA 07:34 AM • 2 students waiting</span>
+                </div>
+                <span class="badge badge-blue" id="navDistanceBadge">1.2 km left</span>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; font-size:0.8rem; color:var(--text-muted);">
+                <span><strong>Leg 1:</strong> Depot ✓</span>
+                <span>→</span>
+                <span><strong>Leg 2:</strong> Oak Park ✓</span>
+                <span>→</span>
+                <span style="color:var(--primary); font-weight:700;"><strong>Leg 3:</strong> Maple St. #4 (Active)</span>
+                <span>→</span>
+                <span><strong>Leg 4:</strong> Hillcrest Ave</span>
+                <span>→</span>
+                <span><strong>Leg 5:</strong> Springfield School</span>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- ===================== ADMIN DASHBOARD ===================== -->
