@@ -66,6 +66,16 @@
     }, 3200);
   }
 
+  // Instant Push Notification helper (arrival, boarding, drop-off, delays)
+  function pushNotification(title, type = 'info') {
+    notifications.unshift({ title, time: 'just now', type });
+    renderNotifications();
+    showToast(title, type);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('School Ride Track', { body: title });
+    }
+  }
+
   // Mobile sidebar
   const sidebar = $('#sidebar');
   const backdrop = $('#sidebarBackdrop');
@@ -404,10 +414,10 @@
     }
     if (!student.boarded) {
       student.boarded = true;
-      showToast(`${student.rfid} (${student.name}): Auto-Boarded at ${time}.`, 'success');
+      pushNotification(`${student.rfid} (${student.name}): Auto-Boarded at ${time}.`, 'success');
     } else if (!student.droppedOff) {
       student.droppedOff = true;
-      showToast(`${student.rfid} (${student.name}): Exit & Drop-Off confirmed at ${time}.`, 'success');
+      pushNotification(`${student.rfid} (${student.name}): Exit & Drop-Off confirmed at ${time}.`, 'success');
     } else {
       showToast(`${student.rfid} (${student.name}): Already completed trip.`, 'info');
     }
@@ -438,7 +448,7 @@
     if ($('#navInstruction')) $('#navInstruction').textContent = leg.instruction;
     if ($('#navStopMeta')) $('#navStopMeta').textContent = leg.meta;
     if ($('#navDistanceBadge')) $('#navDistanceBadge').textContent = leg.dist;
-    showToast(`Navigation updated: ${leg.meta.split('•')[0].trim()}`, 'info');
+    pushNotification(`Bus Arrival Update: ${leg.meta.split('•')[0].trim()}`, 'info');
   });
 
   // Broadcast
