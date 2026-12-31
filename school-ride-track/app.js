@@ -556,6 +556,33 @@
   renderAdminStudents();
   $('#adminStudentSearch')?.addEventListener('input', (e) => renderAdminStudents(e.target.value));
 
+  // Daily Trip History, Boarding & Drop-Off Records
+  function renderTripHistory() {
+    const tbody = $('#tripHistoryBody');
+    if (!tbody) return;
+    tbody.innerHTML = students.map((s) => {
+      const boardTime = s.absent ? '—' : s.boarded ? s.stopTime : 'Pending';
+      const dropTime = s.absent ? '—' : s.droppedOff ? '07:55 AM • Campus' : s.boarded ? 'On Bus' : 'Pending';
+      const statusBadge = s.absent
+        ? '<span class="badge badge-red">Absent</span>'
+        : s.droppedOff
+          ? '<span class="badge badge-purple">Completed</span>'
+          : s.boarded
+            ? '<span class="badge badge-green">In Transit</span>'
+            : '<span class="badge badge-amber">Scheduled</span>';
+      return `
+        <tr>
+          <td><strong>${s.name}</strong><br><span style="font-size:0.74rem;color:var(--text-muted);">${s.stop}</span></td>
+          <td>Morning Trip • Bus #14</td>
+          <td>${boardTime}</td>
+          <td>${dropTime}</td>
+          <td>${statusBadge}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+  renderTripHistory();
+
   // Admin Route Management (bus stops, schedules & route change updates)
   const routeSchedules = {
     'B-2': [
