@@ -29,11 +29,11 @@
 
   // Sample data
   const students = [
-    { id: 1, name: 'Aarav Kumar', grade: 'Grade 5', stop: 'Maple Street #4', boarded: true },
-    { id: 2, name: 'Ananya Verma', grade: 'Grade 3', stop: 'Oak Park Gate', boarded: true },
-    { id: 3, name: 'Kabir Mehta', grade: 'Grade 6', stop: 'Maple Street #4', boarded: false },
-    { id: 4, name: 'Diya Patel', grade: 'Grade 4', stop: 'Hillcrest Avenue', boarded: false },
-    { id: 5, name: 'Rohan Iyer', grade: 'Grade 7', stop: 'Hillcrest Avenue', boarded: false }
+    { id: 1, name: 'Aarav Kumar', grade: 'Grade 5', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, boarded: true },
+    { id: 2, name: 'Ananya Verma', grade: 'Grade 3', stop: 'Oak Park Gate', stopTime: '07:22 AM', stopProgress: 0.25, boarded: true },
+    { id: 3, name: 'Kabir Mehta', grade: 'Grade 6', stop: 'Maple Street #4', stopTime: '07:34 AM', stopProgress: 0.52, boarded: false },
+    { id: 4, name: 'Diya Patel', grade: 'Grade 4', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, boarded: false },
+    { id: 5, name: 'Rohan Iyer', grade: 'Grade 7', stop: 'Hillcrest Avenue', stopTime: '07:42 AM', stopProgress: 0.78, boarded: false }
   ];
 
   const fleet = [
@@ -273,7 +273,12 @@
     const boardedCount = students.filter((s) => s.boarded).length;
     $('#boardedCount').textContent = `${boardedCount} / ${students.length}`;
 
-    container.innerHTML = students.map((s) => `
+    container.innerHTML = students.map((s) => {
+      const diff = s.stopProgress - progress;
+      const etaBadge = diff <= 0
+        ? `<span class="badge badge-green">Arrived ${s.stopTime}</span>`
+        : `<span class="badge badge-amber">ETA ${s.stopTime} (${Math.max(1, Math.round(diff * 25))}m)</span>`;
+      return `
       <div class="list-item">
         <div class="item-left">
           <div class="avatar" style="background:${s.boarded ? '#10b981' : '#94a3b8'};">
@@ -284,11 +289,15 @@
             <span>${s.grade} • ${s.stop}</span>
           </div>
         </div>
-        <button class="btn btn-sm ${s.boarded ? 'btn-green' : 'btn-outline'} toggle-board" data-id="${s.id}">
-          ${s.boarded ? 'Boarded ✓' : 'Mark Boarded'}
-        </button>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          ${etaBadge}
+          <button class="btn btn-sm ${s.boarded ? 'btn-green' : 'btn-outline'} toggle-board" data-id="${s.id}">
+            ${s.boarded ? 'Boarded ✓' : 'Mark Boarded'}
+          </button>
+        </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     $$('.toggle-board').forEach((btn) => {
       btn.addEventListener('click', () => {
